@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local testing (npx wrangler pages dev public). Never commit .dev.vars.
+USER_A_NAME=anna
+USER_A_PASS=change-me-1
+USER_B_NAME=ben
+USER_B_PASS=change-me-2
+SESSION_SECRET=replace-with-a-long-random-string
