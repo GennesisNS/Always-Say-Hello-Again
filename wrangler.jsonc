@@ -10,7 +10,7 @@
     {
       "binding": "DB",
       "database_name": "party-line",
-      "database_id": "PASTE-YOUR-D1-DATABASE-ID-HERE"
+      "database_id": "70bcf409-a093-4e32-bc6c-38ba031be7f4"
     }
   ],
   "r2_buckets": [
