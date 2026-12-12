@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0e1c2e">
-<title>Party line</title>
+<title>Always Say Hello Again</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Special+Elite&display=swap">
 <style>
 /* Layout: one navy wall, a lacquer-red phone on the left, directory and status beside it; letters are a single column of airmail paper. */
@@ -157,6 +157,7 @@ audio.pv { width: 100%; max-width: 100%; }
 .login .field label { color: rgba(27,21,17,.7); }
 .login input[type="text"], .login input[type="password"] { background: #fff; color: var(--ink); border: 1px solid rgba(27,21,17,.35); border-radius: 4px; padding: 10px 12px; width: 100%; font-family: var(--type); font-size: 1.05rem; }
 .login .btn { width: 100%; margin-top: 14px; }
+.peek { align-self: flex-start; background: none; border: 0; padding: 4px 0; color: rgba(27,21,17,.75); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; text-decoration: underline; }
 .login .note { color: rgba(27,21,17,.7); text-align: center; margin-top: 10px; }
 .login .note.err { color: #9c2a1f; }
 .login .mlist li { border-top-color: rgba(27,21,17,.2); }
@@ -168,7 +169,7 @@ audio.pv { width: 100%; max-width: 100%; }
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>Party line<small>Two numbers. One line.</small></h1>
+    <h1>Always Say Hello Again<small>Two numbers. One line.</small></h1>
     <nav class="tabs" role="tablist" aria-label="Sections" hidden>
       <button class="tab" role="tab" id="tab-phone" data-view="phone" aria-selected="true">Telephone</button>
       <button class="tab" role="tab" id="tab-letters" data-view="letters" aria-selected="false">Letters<span class="dot" id="newdot" hidden></span></button>
@@ -189,6 +190,7 @@ audio.pv { width: 100%; max-width: 100%; }
         <div class="field" style="margin-top:12px">
           <label for="loginPass">Password</label>
           <input type="password" id="loginPass" autocomplete="current-password" maxlength="200">
+          <button class="peek" id="peekBtn" type="button" aria-controls="loginPass" aria-pressed="false">Show password</button>
         </div>
         <button class="btn" id="loginBtn" type="submit">Pick up the line</button>
         <p class="note" id="loginNote" aria-live="polite"></p>
@@ -314,8 +316,8 @@ audio.pv { width: 100%; max-width: 100%; }
       nums +
       '<g id="wheel"><path d="' + wheelPath + '" fill="url(#silver)" fill-rule="evenodd"/>' + rims + '</g>' +
       '<circle cx="200" cy="200" r="66" fill="#f2ead8" stroke="#b9ae93" stroke-width="2"/>' +
-      '<text x="200" y="190" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="17" letter-spacing="3" fill="#1b1511">PARTY</text>' +
-      '<text x="200" y="212" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="17" letter-spacing="3" fill="#1b1511">LINE</text>' +
+      '<text x="200" y="190" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="17" letter-spacing="3" fill="#1b1511">SAY</text>' +
+      '<text x="200" y="212" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="17" letter-spacing="3" fill="#1b1511">HELLO</text>' +
       '<text x="200" y="232" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-size="10" letter-spacing="2" fill="#7a1c16">&#9733; &#9733; &#9733;</text>' +
       '<line x1="' + sx1.toFixed(1) + '" y1="' + sy1.toFixed(1) + '" x2="' + sx2.toFixed(1) + '" y2="' + sy2.toFixed(1) + '" stroke="#d6a94c" stroke-width="10" stroke-linecap="round"/>';
   })();
@@ -561,6 +563,12 @@ audio.pv { width: 100%; max-width: 100%; }
     (d.people || []).forEach(function (p) { seats.set(p.uid, { name: p.name }); });
     $("#signout").textContent = "Sign out (" + ((seats.get(myId) || {}).name || "you") + ")";
   }
+  $("#peekBtn").addEventListener("click", function () {
+    var f = $("#loginPass"), show = f.type === "password";
+    f.type = show ? "text" : "password";
+    this.textContent = show ? "Hide password" : "Show password";
+    this.setAttribute("aria-pressed", String(show));
+  });
   $("#loginForm").addEventListener("submit", async function (e) {
     e.preventDefault();
     var name = $("#loginName").value.trim(), pass = $("#loginPass").value;
@@ -571,6 +579,8 @@ audio.pv { width: 100%; max-width: 100%; }
       var d = await readJson(r);
       if (r.ok) { $("#loginPass").value = ""; setMe(d); applyGate(true); start(); }
       else if (r.status === 429) loginNote("Too many tries. Wait a few minutes.", true);
+      else if (r.status === 503) loginNote("The line is not set up yet. The secrets (names, passwords and SESSION_SECRET) are missing in Cloudflare.", true);
+      else if (r.status >= 500) loginNote("The line had a problem. Check that the database is connected (binding DB) and its tables exist.", true);
       else loginNote("That name and password do not match.", true);
     } catch (err) { loginNote("Could not reach the line. Check your connection.", true); }
     finally { $("#loginBtn").disabled = false; }
