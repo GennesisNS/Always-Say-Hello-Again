@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e1c2e">
+<title>Always Say Hello Again</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Special+Elite&display=swap">
+<style>
+/* Layout: one navy wall, a lacquer-red phone on the left, directory and status beside it; letters are a single column of airmail paper. */
+:root {
+  --wall: #0e1c2e;
+  --wall-2: #15283f;
+  --lacquer: #c2372c;
+  --lacquer-deep: #7a1c16;
+  --brass: #d6a94c;
+  --ivory: #f2ead8;
+  --ink: #1b1511;
+  --air-red: #d4483b;
+  --air-blue: #3b6fa8;
+  --paper: #fbf7ec;
+  --paper-blue: #e3edf7;
+  --text: #ecf0f4;
+  --muted: #9aabc0;
+  --line: #2a4161;
+  --ok: #7fd6a2;
+  --warn: #f2a08f;
+  --display: "Josefin Sans", "Avenir Next", "Trebuchet MS", sans-serif;
+  --type: "Special Elite", "Courier New", Courier, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+img { max-width: 100%; }
+html, body { min-height: 100%; }
+body {
+  background-color: var(--wall);
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 2px, transparent 2px 38px);
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 16px;
+  line-height: 1.45;
+  padding-block: 16px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--wall); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.wrap { max-width: 980px; margin-inline: auto; }
+
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; padding-block: 12px 28px; }
+.top h1 { margin: 0; font-size: 1.9rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-wrap: balance; }
+.top h1 small { display: block; font-size: .72rem; font-weight: 400; letter-spacing: .22em; color: var(--muted); margin-top: 2px; }
+.tabs { display: flex; gap: 6px; }
+.tab { background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; font-size: .85rem; color: var(--muted); position: relative; }
+.tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--brass); }
+.tab .dot { position: absolute; top: 4px; right: 2px; width: 9px; height: 9px; border-radius: 50%; background: var(--air-red); }
+
+.banner { background: var(--wall-2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; margin-bottom: 18px; color: var(--muted); font-size: .92rem; }
+
+/* ---------- Telephone ---------- */
+.stage { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 40px; align-items: start; }
+@media (max-width: 800px) { .stage { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+.phone {
+  position: relative; width: min(100%, 420px); margin: 30px auto 0; padding: 62px 26px 34px;
+  background: radial-gradient(120% 90% at 30% 10%, #e0564a 0%, var(--lacquer) 38%, var(--lacquer-deep) 100%);
+  border-radius: 130px 130px 40px 40px / 100px 100px 40px 40px;
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.28), inset 0 -14px 26px rgba(0,0,0,.38), 0 28px 44px rgba(0,0,0,.5);
+}
+.handset { position: absolute; top: -24px; left: 11%; right: 11%; height: 40px; border-radius: 24px; background: linear-gradient(#5a1510, #2c0907); box-shadow: 0 6px 12px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.18); }
+.handset::before, .handset::after { content: ""; position: absolute; top: -10px; width: 66px; height: 60px; border-radius: 28px; background: linear-gradient(#6b1a14, #2c0907); box-shadow: inset 0 2px 0 rgba(255,255,255,.18); }
+.handset::before { left: -14px; } .handset::after { right: -14px; }
+.phone.ringing .handset { animation: rattle .12s infinite alternate; }
+@keyframes rattle { from { transform: translateY(0) rotate(-.4deg); } to { transform: translateY(-3px) rotate(.4deg); } }
+.numcard { background: var(--ivory); color: var(--ink); border-radius: 4px; padding: 7px 10px 8px; margin: 0 auto 16px; width: min(100%, 300px); box-shadow: inset 0 2px 5px rgba(0,0,0,.35); }
+.numcard .cap { display: block; font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; text-align: center; opacity: .7; }
+.slots { display: flex; justify-content: center; gap: 4px; margin-top: 2px; }
+.slot { width: 24px; text-align: center; font-family: var(--type); font-size: 1.5rem; line-height: 1.3; border-bottom: 2px solid rgba(27,21,17,.45); font-variant-numeric: tabular-nums; }
+.dialwrap { width: min(100%, 340px); margin-inline: auto; }
+#dial { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+#dial.locked { cursor: not-allowed; }
+.hint { text-align: center; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 18px 0 0; }
+
+.controls { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; min-height: 44px; }
+.btn { background: var(--brass); color: var(--ink); border: 0; border-radius: 999px; padding: 10px 22px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
+.btn.ghost { background: transparent; color: var(--text); border: 1.5px solid var(--line); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.panel { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.status { background: var(--wall-2); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; }
+.status .big { font-size: 1.15rem; font-weight: 600; letter-spacing: .04em; margin: 0; }
+.status .small { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+.tape { height: 4px; border-radius: 2px; background: var(--line); margin-top: 12px; overflow: hidden; }
+.tape i { display: block; height: 100%; width: 0; background: var(--brass); }
+
+.card { background: var(--ivory); color: var(--ink); border-radius: 4px; padding: 16px 18px 12px; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+.card h2 { margin: 0 0 8px; font-size: .78rem; letter-spacing: .3em; text-transform: uppercase; text-align: center; border-bottom: 1px solid rgba(27,21,17,.3); padding-bottom: 8px; }
+.dir { list-style: none; margin: 0; padding: 0; }
+.dir li { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; font-family: var(--type); }
+.dir li .lab { min-width: 0; overflow-wrap: anywhere; }
+.dir li::after { content: ""; order: 1; flex: 1; border-bottom: 2px dotted rgba(27,21,17,.35); transform: translateY(-3px); min-width: 12px; }
+.dir li .num { order: 2; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+.dir .empty { display: block; font-size: .9rem; opacity: .75; }
+.dir .empty::after { display: none; }
+
+details.owner { background: var(--wall-2); border: 1px solid var(--line); border-radius: 6px; }
+details.owner > summary { cursor: pointer; padding: 14px 18px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; font-size: .82rem; }
+.owner-body { padding: 0 18px 18px; display: flex; flex-direction: column; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label, .field .lbl { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.field input[type="text"], .field input[type="tel"] { background: var(--wall); border: 1px solid var(--line); border-radius: 4px; padding: 9px 11px; width: 100%; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.check { display: flex; gap: 8px; align-items: center; font-size: .9rem; }
+.note { margin: 0; font-size: .86rem; color: var(--muted); }
+.note.err { color: var(--warn); } .note.ok { color: var(--ok); }
+.mlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.mlist li { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 8px; }
+.mlist .who { flex: 1 1 140px; min-width: 0; overflow-wrap: anywhere; }
+.mlist .who b { font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+.mlist .who span { color: var(--muted); font-size: .85rem; }
+.mini { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; }
+.mini.danger { border-color: var(--warn); color: var(--warn); }
+audio.pv { width: 100%; max-width: 100%; }
+
+/* ---------- Letters ---------- */
+.thread { display: flex; flex-direction: column; gap: 26px; max-width: 680px; margin: 0 auto; }
+.empty-thread { text-align: center; color: var(--muted); padding: 40px 0 6px; font-family: var(--type); }
+.letter { position: relative; width: min(100%, 540px); padding: 34px 22px 22px; background: var(--paper); color: var(--ink); border-radius: 2px; font-family: var(--type); box-shadow: 0 12px 26px rgba(0,0,0,.4); }
+.letter::before, .letter::after, .pad::before { content: ""; position: absolute; left: 0; right: 0; height: 9px; background: repeating-linear-gradient(135deg, var(--air-red) 0 14px, transparent 14px 22px, var(--air-blue) 22px 36px, transparent 36px 44px); }
+.letter::before, .pad::before { top: 0; } .letter::after { bottom: 0; }
+.letter.mine { align-self: flex-end; transform: rotate(.35deg); }
+.letter.theirs { align-self: flex-start; background: var(--paper-blue); transform: rotate(-.45deg); }
+.letter .when { font-family: var(--display); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; opacity: .65; margin: 0 0 10px; padding-right: 70px; }
+.letter .body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; font-size: 1.02rem; }
+.letter .sig { margin: 14px 0 4px; text-align: right; }
+.postmark { position: absolute; top: 20px; right: 14px; width: 58px; height: 58px; border-radius: 50%; border: 2px solid rgba(27,21,17,.4); box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px rgba(27,21,17,.25); display: grid; place-items: center; text-align: center; transform: rotate(-12deg); font-family: var(--display); font-weight: 700; font-size: .6rem; letter-spacing: .08em; line-height: 1.15; color: rgba(27,21,17,.55); text-transform: uppercase; }
+.pad { position: relative; max-width: 680px; margin: 34px auto 0; background: var(--paper); color: var(--ink); padding: 30px 20px 18px; border-radius: 2px; box-shadow: 0 12px 26px rgba(0,0,0,.4); }
+.pad h2 { margin: 0 0 6px; font-size: .75rem; letter-spacing: .26em; text-transform: uppercase; opacity: .7; }
+.pad textarea { display: block; width: 100%; min-height: 168px; resize: vertical; border: 0; background-color: transparent; background-image: repeating-linear-gradient(transparent 0 27px, rgba(59,111,168,.35) 27px 28px); background-attachment: local; font-family: var(--type); font-size: 1.02rem; line-height: 28px; padding: 0; color: var(--ink); }
+.pad textarea::placeholder { color: rgba(27,21,17,.45); }
+.pad textarea:focus-visible { outline: none; }
+.pad .send { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.seal { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; color: var(--ink); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; }
+.seal .wax { width: 46px; height: 46px; border-radius: 50% 46% 52% 48%; background: radial-gradient(circle at 35% 30%, #e0584b, #a3231a 60%, #701610); box-shadow: 0 3px 6px rgba(0,0,0,.4), inset 0 0 0 4px rgba(255,255,255,.08); display: grid; place-items: center; color: rgba(255,255,255,.75); font-family: var(--type); font-size: 1.2rem; }
+.seal:disabled { opacity: .5; cursor: not-allowed; }
+.pad .note { color: rgba(27,21,17,.65); }
+.pad .note.err { color: #9c2a1f; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.login { max-width: 420px; margin: 24px auto 0; }
+.login .card { padding: 22px 22px 20px; }
+.login h2 { font-size: 1rem; border-bottom: 0; padding-bottom: 0; margin-bottom: 6px; }
+.login p { margin: 0 0 14px; text-align: center; font-family: var(--type); font-size: .95rem; }
+.login .field label { color: rgba(27,21,17,.7); }
+.login input[type="text"], .login input[type="password"] { background: #fff; color: var(--ink); border: 1px solid rgba(27,21,17,.35); border-radius: 4px; padding: 10px 12px; width: 100%; font-family: var(--type); font-size: 1.05rem; }
+.login .btn { width: 100%; margin-top: 14px; }
+.peek { align-self: flex-start; background: none; border: 0; padding: 4px 0; color: rgba(27,21,17,.75); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; text-decoration: underline; }
+.login .note { color: rgba(27,21,17,.7); text-align: center; margin-top: 10px; }
+.login .note.err { color: #9c2a1f; }
+.login .mlist li { border-top-color: rgba(27,21,17,.2); }
+.login .mini { color: var(--ink); border-color: rgba(27,21,17,.4); }
+.tab.out { font-weight: 400; letter-spacing: .1em; text-transform: none; font-size: .8rem; }
+@media (prefers-reduced-motion: reduce) { .phone.ringing .handset { animation: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Always Say Hello Again<small>Two numbers. One line.</small></h1>
+    <nav class="tabs" role="tablist" aria-label="Sections" hidden>
+      <button class="tab" role="tab" id="tab-phone" data-view="phone" aria-selected="true">Telephone</button>
+      <button class="tab" role="tab" id="tab-letters" data-view="letters" aria-selected="false">Letters<span class="dot" id="newdot" hidden></span></button>
+      <button class="tab out" id="signout" type="button" hidden>Sign out</button>
+    </nav>
+  </header>
+  <div class="banner" id="banner" hidden></div>
+
+  <section class="login" id="login">
+    <div class="card">
+      <h2>Who is on the line?</h2>
+      <p id="loginStatus">Connecting to the line&hellip;</p>
+      <form id="loginForm" hidden>
+        <div class="field">
+          <label for="loginName">Name</label>
+          <input type="text" id="loginName" autocomplete="username" maxlength="40" autocapitalize="none" spellcheck="false">
+        </div>
+        <div class="field" style="margin-top:12px">
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" autocomplete="current-password" maxlength="200">
+          <button class="peek" id="peekBtn" type="button" aria-controls="loginPass" aria-pressed="false">Show password</button>
+        </div>
+        <button class="btn" id="loginBtn" type="submit">Pick up the line</button>
+        <p class="note" id="loginNote" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="view-phone" aria-labelledby="tab-phone">
+    <div class="stage">
+      <div>
+        <div class="phone" id="phone">
+          <div class="handset" aria-hidden="true"></div>
+          <div class="numcard" aria-live="polite">
+            <span class="cap">Number called</span>
+            <div class="slots" id="slots"></div>
+          </div>
+          <div class="dialwrap">
+            <svg id="dial" viewBox="0 0 400 400" role="img" aria-label="Rotary dial. Put a finger in a hole and turn it clockwise to the stop, or tap a hole."></svg>
+          </div>
+          <p class="hint">Turn a hole clockwise to the stop</p>
+        </div>
+        <div class="controls">
+          <button class="btn" id="answerBtn" hidden>Pick up</button>
+          <button class="btn ghost" id="leaveBtn" hidden>Leave yours</button>
+          <button class="btn ghost" id="hangBtn" hidden>Hang up</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="status" aria-live="polite">
+          <p class="big" id="statusBig">Dial a number</p>
+          <p class="small" id="statusSmall">Put a finger in a hole and turn it clockwise. You can also tap a hole, or type 0 to 9 on a keyboard.</p>
+          <div class="tape" id="tape" hidden><i id="tapeFill"></i></div>
+        </div>
+
+        <div class="card">
+          <h2>Directory</h2>
+          <ul class="dir" id="dir"><li class="empty">Looking up the numbers…</li></ul>
+        </div>
+
+        <details class="owner" id="owner">
+          <summary>Leave a message on the line</summary>
+          <div class="owner-body">
+            <div class="row">
+              <div class="field" style="flex:1 1 120px">
+                <label for="oNum">Number (1 to 8 digits)</label>
+                <input type="tel" id="oNum" inputmode="numeric" maxlength="8" placeholder="e.g. 1402" autocomplete="off">
+              </div>
+              <div class="field" style="flex:2 1 180px">
+                <label for="oLabel">Name on the directory</label>
+                <input type="text" id="oLabel" maxlength="60" placeholder="e.g. Good morning" autocomplete="off">
+              </div>
+            </div>
+            <label class="check"><input type="checkbox" id="oListed" checked> List this number in the directory</label>
+            <div class="field">
+              <span class="lbl">Your voice</span>
+              <div class="row">
+                <button class="btn ghost" id="recBtn" type="button">Record</button>
+                <label class="btn ghost" for="oFile" style="display:inline-block">Choose audio file</label>
+                <input type="file" id="oFile" accept="audio/*,video/mp4,video/webm,.m4a,.mp3,.wav,.ogg,.webm,.mp4" class="visually-hidden">
+                <label class="btn ghost" for="oCap" style="display:inline-block">Use phone recorder</label>
+                <input type="file" id="oCap" accept="audio/*" capture class="visually-hidden">
+                <span class="note" id="recTime"></span>
+              </div>
+              <audio class="pv" id="pending" controls hidden></audio>
+            </div>
+            <div class="row">
+              <button class="btn" id="saveBtn" type="button" disabled>Save message</button>
+              <p class="note" id="ownerNote"></p>
+            </div>
+            <ul class="mlist" id="mlist"></ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-letters" aria-labelledby="tab-letters" hidden>
+    <div class="thread" id="thread" aria-live="polite">
+      <p class="empty-thread" id="emptyThread">Opening the mailbag…</p>
+    </div>
+    <form class="pad" id="padForm">
+      <h2>Write a letter</h2>
+      <label for="letterText" class="visually-hidden">Your letter</label>
+      <textarea id="letterText" maxlength="2000" placeholder="Dear you,"></textarea>
+      <div class="send">
+        <p class="note" id="padNote">Ctrl or Cmd + Enter also sends.</p>
+        <button class="seal" id="sendBtn" type="submit"><span class="wax" aria-hidden="true">&#9993;</span>Seal and send</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var myId = null;
+  var calls = new Map(), seats = new Map();
+
+  /* ================= Dial geometry ================= */
+  var STOP = 40;                       // finger stop, degrees clockwise from 3 o'clock
+  var RINGR = 125, HOLER = 25;
+  function pulses(d) { return d === 0 ? 10 : d; }
+  function travel(d) { return 60 + (pulses(d) - 1) * 28; }   // degrees the wheel turns for digit d
+  function holeAngle(d) { return STOP - travel(d); }
+  function circ(cx, cy, r) { return "M" + (cx - r) + " " + cy + "a" + r + " " + r + " 0 1 0 " + (2 * r) + " 0a" + r + " " + r + " 0 1 0 " + (-2 * r) + " 0z"; }
+
+  (function buildDial() {
+    var svg = $("#dial"), holes = "", nums = "", rims = "", d;
+    var wheelPath = circ(200, 200, 178) + circ(200, 200, 72);
+    for (d = 0; d < 10; d++) {
+      var a = holeAngle(d) * Math.PI / 180, x = 200 + RINGR * Math.cos(a), y = 200 + RINGR * Math.sin(a);
+      wheelPath += circ(x, y, HOLER);
+      rims += '<circle cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="' + HOLER + '" fill="none" stroke="#7d848a" stroke-width="2"/>';
+      nums += '<text x="' + x.toFixed(2) + '" y="' + (y + 1).toFixed(2) + '" text-anchor="middle" dominant-baseline="central" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="28" fill="#f2ead8">' + d + '</text>';
+    }
+    var sa = STOP * Math.PI / 180, sx1 = 200 + 170 * Math.cos(sa), sy1 = 200 + 170 * Math.sin(sa), sx2 = 200 + 196 * Math.cos(sa), sy2 = 200 + 196 * Math.sin(sa);
+    svg.innerHTML =
+      '<defs><linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef0f1"/><stop offset=".5" stop-color="#b9bec2"/><stop offset="1" stop-color="#dfe2e4"/></linearGradient></defs>' +
+      '<circle cx="200" cy="200" r="198" fill="#2a0b08"/>' +
+      '<circle cx="200" cy="200" r="184" fill="#1d1613"/>' +
+      nums +
+      '<g id="wheel"><path d="' + wheelPath + '" fill="url(#silver)" fill-rule="evenodd"/>' + rims + '</g>' +
+      '<circle cx="200" cy="200" r="66" fill="#f2ead8" stroke="#b9ae93" stroke-width="2"/>' +
+      '<text x="200" y="190" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="17" letter-spacing="3" fill="#1b1511">SAY</text>' +
+      '<text x="200" y="212" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="17" letter-spacing="3" fill="#1b1511">HELLO</text>' +
+      '<text x="200" y="232" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-size="10" letter-spacing="2" fill="#7a1c16">&#9733; &#9733; &#9733;</text>' +
+      '<line x1="' + sx1.toFixed(1) + '" y1="' + sy1.toFixed(1) + '" x2="' + sx2.toFixed(1) + '" y2="' + sy2.toFixed(1) + '" stroke="#d6a94c" stroke-width="10" stroke-linecap="round"/>';
+  })();
+
+  /* ================= Sound ================= */
+  var ac = null, live = [];
+  function ensureAudio() {
+    try {
+      if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === "suspended") ac.resume();
+    } catch (e) { ac = null; }
+  }
+  function tick() {
+    if (!ac) return;
+    try {
+      var len = Math.floor(ac.sampleRate * 0.014), buf = ac.createBuffer(1, len, ac.sampleRate), ch = buf.getChannelData(0), i;
+      for (i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      var src = ac.createBufferSource(); src.buffer = buf;
+      var f = ac.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 2400; f.Q.value = 1.1;
+      var g = ac.createGain(); g.gain.value = 0.8;
+      src.connect(f); f.connect(g); g.connect(ac.destination); src.start();
+    } catch (e) {}
+  }
+  function tone(freqs, at, dur, vol) {
+    if (!ac) return;
+    try {
+      var t0 = ac.currentTime + at;
+      freqs.forEach(function (fr) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.value = fr; o.type = "sine";
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.02);
+        g.gain.setValueAtTime(vol, t0 + dur - 0.03); g.gain.linearRampToValueAtTime(0, t0 + dur);
+        o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+        live.push(o);
+      });
+    } catch (e) {}
+  }
+  function stopTones() { live.forEach(function (o) { try { o.stop(); } catch (e) {} }); live = []; }
+  function ringTone() { tone([440, 480], 0, 0.9, 0.07); tone([440, 480], 1.35, 0.9, 0.07); }
+  function busyTone() { for (var i = 0; i < 4; i++) tone([480, 620], i * 0.8, 0.4, 0.06); }
+  function chime() { tone([880], 0, 0.18, 0.05); tone([1175], 0.16, 0.3, 0.05); }
+
+  /* ================= Phone state ================= */
+  var dial = $("#dial"), wheel = $("#wheel");
+  var rot = 0, drag = null, spinning = false;
+  var st = { digits: "", phase: "idle", timer: null, session: 0, msg: null, list: [], idx: 0 };
+  var takesBy = new Map(), takeSubs = {};
+  function nameOf(uid) { var s = seats.get(uid); return (s && s.name) || "Someone"; }
+  function takeOf(uid, num) { var m = takesBy.get(uid); return m ? m.get(num) : null; }
+  var audio = new Audio(); audio.preload = "auto";
+
+  function setRot(v) { rot = v; wheel.setAttribute("transform", "rotate(" + v.toFixed(2) + " 200 200)"); }
+  function locked() { return st.phase !== "idle" && st.phase !== "dialing"; }
+
+  function renderNumber() {
+    var box = $("#slots"), html = "", i;
+    var n = Math.max(st.digits.length, 4);
+    for (i = 0; i < n; i++) html += '<span class="slot">' + (st.digits[i] || "&nbsp;") + "</span>";
+    box.innerHTML = html;
+  }
+  function setStatus(big, small) { $("#statusBig").textContent = big; $("#statusSmall").textContent = small; }
+  function setPhase(p) {
+    st.phase = p;
+    $("#phone").classList.toggle("ringing", p === "ringing");
+    dial.classList.toggle("locked", locked());
+    $("#hangBtn").hidden = (p === "idle");
+    $("#answerBtn").hidden = (p !== "answer");
+    $("#leaveBtn").hidden = !(p === "busy" || p === "ended" || p === "playing");
+    $("#tape").hidden = (p !== "playing" && p !== "ended");
+    var m = st.msg;
+    if (p === "idle") setStatus("Dial a number", "Put a finger in a hole and turn it clockwise. You can also tap a hole, or type 0 to 9 on a keyboard.");
+    else if (p === "dialing") setStatus("Dialing…", "Keep going, or wait a moment and the call goes through.");
+    else if (p === "ringing") setStatus("Ringing…", "Someone is about to pick up.");
+    else if (p === "answer") setStatus("Someone picked up", "Press Pick up to listen.");
+    else if (p === "playing") setStatus("On the line", m ? ("Message " + (st.idx + 1) + " of " + st.list.length + " from " + nameOf(m.uid) + (m.label ? ": " + m.label : "")) : "A voice message");
+    else if (p === "ended") setStatus("The line has gone quiet", "Hang up to dial again.");
+    else if (p === "busy") setStatus("Nobody has recorded here yet", "Press Leave yours to be the first, or hang up and try another number.");
+    else if (p === "error") setStatus("The line crackled", "That message would not play. Hang up and try again.");
+  }
+  function hangUp() {
+    st.session++; clearTimeout(st.timer); stopTones();
+    try { audio.pause(); audio.removeAttribute("src"); audio.load(); } catch (e) {}
+    st.digits = ""; st.msg = null; st.list = []; st.idx = 0; $("#tapeFill").style.width = "0";
+    renderNumber(); setPhase("idle");
+  }
+  function pressDigit(d) {
+    if (locked()) return;
+    st.digits += String(d);
+    renderNumber(); setPhase("dialing");
+    clearTimeout(st.timer);
+    if (st.digits.length >= 8) { connect(); return; }
+    st.timer = setTimeout(connect, 1800);
+  }
+  function connect() {
+    var my = ++st.session, num = st.digits, m = (calls.get(num) || []).filter(function (t) { return t.assetId; });
+    clearTimeout(st.timer);
+    if (!m.length) { setPhase("busy"); ensureAudio(); busyTone(); return; }
+    st.list = m; st.idx = 0; st.msg = m[0]; setPhase("ringing"); ensureAudio(); ringTone();
+    st.timer = setTimeout(function () { if (my === st.session) startPlayback(my); }, 2900);
+  }
+  function startPlayback(my) {
+    audio.src = audioUrl(st.msg);
+    var p = audio.play();
+    if (p && p.then) {
+      p.then(function () { if (my === st.session) setPhase("playing"); })
+       .catch(function () { if (my === st.session) setPhase("answer"); });
+    } else setPhase("playing");
+  }
+  audio.addEventListener("timeupdate", function () {
+    if (audio.duration > 0) $("#tapeFill").style.width = Math.min(100, audio.currentTime / audio.duration * 100) + "%";
+  });
+  audio.addEventListener("ended", function () {
+    if (st.phase !== "playing") return;
+    if (st.idx + 1 < st.list.length) {
+      st.idx++; st.msg = st.list[st.idx]; $("#tapeFill").style.width = "0";
+      audio.src = audioUrl(st.msg);
+      audio.play().then(function () { setPhase("playing"); }).catch(function () { setPhase("error"); });
+      return;
+    }
+    $("#tapeFill").style.width = "100%"; setPhase("ended");
+  });
+  $("#leaveBtn").addEventListener("click", function () {
+    var n = st.digits; hangUp();
+    $("#oNum").value = n; $("#owner").open = true; refreshSave();
+    $("#owner").scrollIntoView({ behavior: "smooth", block: "center" });
+    $("#oLabel").focus();
+    onote("Recording for " + n.split("").join(" ") + ". Add your voice, then save.");
+  });
+  audio.addEventListener("error", function () { if (st.phase === "playing" || st.phase === "ringing" || st.phase === "answer") { if (audio.getAttribute("src")) setPhase("error"); } });
+  $("#hangBtn").addEventListener("click", hangUp);
+  $("#answerBtn").addEventListener("click", function () {
+    var my = st.session;
+    audio.play().then(function () { if (my === st.session) setPhase("playing"); }).catch(function () { setPhase("error"); });
+  });
+
+  /* ================= Dial interaction ================= */
+  function animate(from, to, speed, onFrame, done) {
+    spinning = true;
+    var t0 = performance.now(), dir = to > from ? 1 : -1;
+    function f(now) {
+      var v = from + dir * speed * (now - t0) / 1000, fin = dir > 0 ? v >= to : v <= to;
+      if (fin) v = to;
+      setRot(v); if (onFrame) onFrame(v);
+      if (fin) done && done(); else requestAnimationFrame(f);
+    }
+    requestAnimationFrame(f);
+  }
+  function returnDial(d, accept) {
+    var th = [], k;
+    if (accept) for (k = 0; k < pulses(d); k++) th.push(28 * k + 32);
+    th.sort(function (a, b) { return b - a; });
+    animate(rot, 0, 340, function (v) { while (th.length && v <= th[0]) { th.shift(); tick(); } }, function () {
+      spinning = false; if (accept) pressDigit(d);
+    });
+  }
+  function autoDial(d) {
+    if (spinning || locked() || drag) return;
+    ensureAudio();
+    animate(0, travel(d), 560, null, function () { returnDial(d, true); });
+  }
+  function angleOf(e) {
+    var r = dial.getBoundingClientRect();
+    return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+  }
+  dial.addEventListener("pointerdown", function (e) {
+    if (spinning || locked()) return;
+    var r = dial.getBoundingClientRect(), k = 400 / r.width, px = (e.clientX - r.left) * k, py = (e.clientY - r.top) * k, hit = null, d;
+    for (d = 0; d < 10; d++) {
+      var a = holeAngle(d) * Math.PI / 180;
+      if (Math.hypot(px - (200 + RINGR * Math.cos(a)), py - (200 + RINGR * Math.sin(a))) < 31) { hit = d; break; }
+    }
+    if (hit === null) return;
+    e.preventDefault(); ensureAudio();
+    try { dial.setPointerCapture(e.pointerId); } catch (err) {}
+    drag = { d: hit, last: angleOf(e), acc: 0, moved: 0, t: performance.now() };
+  });
+  dial.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var a = angleOf(e), diff = a - drag.last;
+    if (diff > 180) diff -= 360; if (diff < -180) diff += 360;
+    drag.last = a; drag.moved += Math.abs(diff);
+    drag.acc = Math.max(0, Math.min(travel(drag.d), drag.acc + diff));
+    setRot(drag.acc);
+  });
+  function endDrag() {
+    if (!drag) return;
+    var d = drag.d, quick = drag.moved < 6 && performance.now() - drag.t < 450;
+    drag = null;
+    if (quick) { setRot(0); autoDial(d); return; }
+    spinning = true;
+    returnDial(d, rot >= travel(d) - 12);
+  }
+  dial.addEventListener("pointerup", endDrag);
+  dial.addEventListener("pointercancel", endDrag);
+  document.addEventListener("keydown", function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === "INPUT" || t === "TEXTAREA" || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (currentView !== "phone" || !gateOpen) return;
+    if (/^[0-9]$/.test(e.key)) autoDial(+e.key);
+    else if (e.key === "Escape" || e.key === "Backspace") { if (st.phase !== "idle") hangUp(); }
+  });
+  renderNumber(); setPhase("idle");
+
+  /* ================= Views ================= */
+  var currentView = "phone", unseen = false, gateOpen = false;
+  function showView(v) {
+    currentView = (v === "letters") ? "letters" : "phone";
+    $("#view-phone").hidden = !gateOpen || currentView !== "phone";
+    $("#view-letters").hidden = !gateOpen || currentView !== "letters";
+    document.querySelectorAll(".tab").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.view === currentView)); });
+    if (currentView === "letters") { unseen = false; $("#newdot").hidden = true; setTimeout(scrollEnd, 30); }
+    try { if (location.hash.slice(1) !== currentView) history.replaceState(null, "", "#" + currentView); } catch (e) {}
+  }
+  document.querySelectorAll(".tab").forEach(function (b) { b.addEventListener("click", function () { showView(b.dataset.view); }); });
+  window.addEventListener("hashchange", function () { showView(location.hash.slice(1)); });
+  function scrollEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "auto" }); }
+  function banner(msg) { var b = $("#banner"); b.textContent = msg; b.hidden = !msg; }
+
+  /* ================= Sign in ================= */
+  var pollTimer = null, started = false;
+  function api(path, opts) {
+    opts = opts || {};
+    var quiet = !!opts.quiet; delete opts.quiet;
+    opts.credentials = "same-origin";
+    opts.headers = Object.assign({ "X-PL": "1" }, opts.headers || {});
+    return fetch("/api" + path, opts).then(function (r) {
+      if (r.status === 401 && !quiet) onSignedOut();
+      return r;
+    });
+  }
+  function readJson(r) { return r.json().catch(function () { return {}; }); }
+  function audioUrl(t) { return "/api/audio/" + encodeURIComponent(t.uid) + "/" + encodeURIComponent(t.num) + "?v=" + t.ts; }
+  function loginNote(msg, err) { var n = $("#loginNote"); n.textContent = msg || ""; n.className = "note" + (err ? " err" : ""); }
+  function applyGate(open) {
+    gateOpen = open;
+    $("#login").hidden = open;
+    document.querySelector(".tabs").hidden = !open;
+    $("#loginForm").hidden = open;
+    showView(currentView);
+  }
+  function setMe(d) {
+    myId = d.uid; seats.clear();
+    (d.people || []).forEach(function (p) { seats.set(p.uid, { name: p.name }); });
+    $("#signout").textContent = "Sign out (" + ((seats.get(myId) || {}).name || "you") + ")";
+  }
+  $("#peekBtn").addEventListener("click", function () {
+    var f = $("#loginPass"), show = f.type === "password";
+    f.type = show ? "text" : "password";
+    this.textContent = show ? "Hide password" : "Show password";
+    this.setAttribute("aria-pressed", String(show));
+  });
+  $("#loginForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var name = $("#loginName").value.trim(), pass = $("#loginPass").value;
+    if (!name || !pass) { loginNote("Enter your name and password.", true); return; }
+    $("#loginBtn").disabled = true; loginNote("");
+    try {
+      var r = await api("/login", { method: "POST", quiet: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name, password: pass }) });
+      var d = await readJson(r);
+      if (r.ok) { $("#loginPass").value = ""; setMe(d); applyGate(true); start(); }
+      else if (r.status === 429) loginNote("Too many tries. Wait a few minutes.", true);
+      else if (r.status === 503) loginNote("The line is not set up yet. The secrets (names, passwords and SESSION_SECRET) are missing in Cloudflare.", true);
+      else if (r.status >= 500) loginNote("The line had a problem. Check that the database is connected (binding DB) and its tables exist.", true);
+      else loginNote("That name and password do not match.", true);
+    } catch (err) { loginNote("Could not reach the line. Check your connection.", true); }
+    finally { $("#loginBtn").disabled = false; }
+  });
+  $("#signout").addEventListener("click", async function () {
+    hangUp(); stop();
+    try { await api("/logout", { method: "POST", quiet: true }); } catch (e) {}
+    draftSet(""); $("#letterText").value = "";
+    myId = null; applyGate(false); $("#loginName").focus();
+  });
+  function onSignedOut() {
+    if (!gateOpen) return;
+    hangUp(); stop(); myId = null; applyGate(false);
+    loginNote("Your session ended. Sign in again.", true);
+  }
+
+  /* ================= Directory ================= */
+  function rebuildCalls() {
+    calls.clear();
+    takesBy.forEach(function (m, uid) {
+      m.forEach(function (t, num) { var a = calls.get(num) || []; a.push(Object.assign({}, t, { uid: uid, num: num })); calls.set(num, a); });
+    });
+    calls.forEach(function (a) { a.sort(function (x, y) { return (x.ts || 0) - (y.ts || 0); }); });
+    renderDir(); renderOwnerList();
+  }
+  function renderDir() {
+    var ul = $("#dir"), items = [];
+    calls.forEach(function (a, num) {
+      var vis = a.filter(function (t) { return t.listed !== false; });
+      if (vis.length) items.push([num, vis]);
+    });
+    items.sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
+    ul.textContent = "";
+    if (!items.length) {
+      var li = document.createElement("li"); li.className = "empty";
+      li.textContent = calls.size ? "These numbers are not in the book. Ask for yours." : "No one has left a message yet.";
+      ul.appendChild(li); return;
+    }
+    items.forEach(function (it) {
+      var li = document.createElement("li"), lab = document.createElement("span"), num = document.createElement("span");
+      lab.className = "lab"; lab.textContent = (it[1][0].label || "Message") + (it[1].length > 1 ? " (+" + (it[1].length - 1) + ")" : "");
+      num.className = "num"; num.textContent = it[0].split("").join(" ");
+      li.appendChild(lab); li.appendChild(num); ul.appendChild(li);
+    });
+  }
+
+  /* ================= Record panel ================= */
+  var pending = null, previewUrl = null, recorder = null, recTimer = null, previewPlayer = null;
+  function onote(msg, cls) { var n = $("#ownerNote"); n.textContent = msg || ""; n.className = "note" + (cls ? " " + cls : ""); }
+  function refreshSave() { $("#saveBtn").disabled = !(pending && /^\d{1,8}$/.test($("#oNum").value.trim()) && myId); }
+  function setPending(blob, name) {
+    pending = { blob: blob, name: name || "message" };
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = URL.createObjectURL(blob);
+    var a = $("#pending"); a.src = previewUrl; a.hidden = false;
+    refreshSave();
+  }
+  function pickMime() {
+    if (!window.MediaRecorder) return "";
+    return ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"].find(function (m) { try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; } }) || "";
+  }
+  async function transcode(blob, progress) {
+    if (!window.MediaRecorder) throw new Error("This browser cannot convert audio. Use an MP4/M4A or WebM file.");
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    var buf = await ctx.decodeAudioData(await blob.arrayBuffer());
+    if (buf.duration > 300) { ctx.close(); throw new Error("Keep each message under 5 minutes."); }
+    var dest = ctx.createMediaStreamDestination(), src = ctx.createBufferSource(), mime = pickMime();
+    src.buffer = buf; src.connect(dest);
+    var rec = new MediaRecorder(dest.stream, mime ? { mimeType: mime, audioBitsPerSecond: 48000 } : { audioBitsPerSecond: 48000 });
+    var chunks = [], finished = new Promise(function (res) { rec.onstop = res; });
+    rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+    var t0 = Date.now(), iv = setInterval(function () { progress("Converting… " + Math.min(Math.round((Date.now() - t0) / 1000), Math.ceil(buf.duration)) + " of " + Math.ceil(buf.duration) + " s"); }, 500);
+    rec.start(); src.start();
+    src.onended = function () { setTimeout(function () { try { rec.stop(); } catch (e) {} }, 200); };
+    await finished; clearInterval(iv); ctx.close();
+    return new Blob(chunks, { type: rec.mimeType || mime || "audio/webm" });
+  }
+  async function prepare(blob, name) {
+    var ext = (name.split(".").pop() || "").toLowerCase(), t = (blob.type || "").split(";")[0].toLowerCase();
+    if (t === "audio/webm" || t === "video/webm" || ext === "webm") return { blob: blob, type: "video/webm" };
+    if (t === "audio/mp4" || t === "video/mp4" || t === "audio/x-m4a" || t === "audio/m4a" || ext === "m4a" || ext === "mp4") return { blob: blob, type: "video/mp4" };
+    var out = await transcode(blob, function (m) { onote(m); });
+    return { blob: out, type: (out.type || "").indexOf("mp4") >= 0 ? "video/mp4" : "video/webm" };
+  }
+  var onPick = async function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    onote("Reading the file…");
+    try {
+      var p = await prepare(f, f.name);
+      setPending(p.blob, f.name); pending.type = p.type; onote("Ready. Choose a number and save.", "ok");
+    } catch (err) { pending = null; $("#pending").hidden = true; onote((err && err.message) || "That file could not be read as audio.", "err"); refreshSave(); }
+    e.target.value = "";
+  };
+  $("#oFile").addEventListener("change", onPick);
+  $("#oCap").addEventListener("change", onPick);
+  $("#recBtn").addEventListener("click", async function () {
+    var btn = $("#recBtn");
+    if (recorder) { recorder.stop(); return; }
+    try {
+      var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      var mime = pickMime(), chunks = [], t0 = Date.now();
+      recorder = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 48000 } : { audioBitsPerSecond: 48000 });
+      recorder.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      recorder.onstop = function () {
+        clearInterval(recTimer); $("#recTime").textContent = "";
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        var type = (recorder.mimeType || mime || "audio/webm");
+        recorder = null; btn.textContent = "Record";
+        setPending(new Blob(chunks, { type: type }), "recording");
+        pending.type = type.indexOf("mp4") >= 0 ? "video/mp4" : "video/webm";
+        onote("Recorded. Listen back, then save.", "ok");
+      };
+      recorder.start(); btn.textContent = "Stop"; onote("");
+      recTimer = setInterval(function () {
+        var s = Math.round((Date.now() - t0) / 1000); $("#recTime").textContent = "Recording " + s + " s";
+        if (s >= 180 && recorder) recorder.stop();
+      }, 500);
+    } catch (err) {
+      recorder = null;
+      onote("The microphone is not available. Allow it in your browser, or choose a recording file.", "err");
+    }
+  });
+  $("#oNum").addEventListener("input", function (e) { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 8); refreshSave(); });
+  $("#saveBtn").addEventListener("click", async function () {
+    var num = $("#oNum").value.trim(), label = $("#oLabel").value.trim() || "Message", listed = $("#oListed").checked;
+    if (!pending || !myId || !/^\d{1,8}$/.test(num)) return;
+    $("#saveBtn").disabled = true; onote("Saving…");
+    try {
+      var r = await api("/takes/" + num, {
+        method: "PUT",
+        headers: { "Content-Type": pending.type || "video/webm", "X-Label": encodeURIComponent(label), "X-Listed": listed ? "1" : "0" },
+        body: pending.blob
+      });
+      if (!r.ok) { var er = await readJson(r); throw new Error(er.error || "try again"); }
+      await pollTakes();
+      onote("Saved. Dial " + num.split("").join(" ") + " to hear it.", "ok");
+      pending = null; $("#pending").hidden = true; $("#pending").removeAttribute("src");
+      $("#oNum").value = ""; $("#oLabel").value = "";
+    } catch (err) {
+      onote("Could not save: " + ((err && err.message) || "try again"), "err"); refreshSave();
+    }
+  });
+  function renderOwnerList() {
+    var ul = $("#mlist");
+    ul.textContent = "";
+    var rows = [];
+    calls.forEach(function (a) { a.forEach(function (t) { if (t.uid === myId) rows.push(t); }); });
+    rows.sort(function (x, y) { return x.num < y.num ? -1 : x.num > y.num ? 1 : (x.ts || 0) - (y.ts || 0); });
+    rows.forEach(function (m) {
+      var num = m.num, li = document.createElement("li"), who = document.createElement("div");
+      who.className = "who";
+      var b = document.createElement("b"); b.textContent = num.split("").join(" ");
+      var s = document.createElement("span"); s.textContent = "  " + (m.label || "Message") + (m.listed !== false ? "" : " (not listed)");
+      who.appendChild(b); who.appendChild(s);
+      var play = document.createElement("button"); play.className = "mini"; play.type = "button"; play.textContent = "Play";
+      play.addEventListener("click", function () {
+        if (previewPlayer) { previewPlayer.pause(); previewPlayer = null; }
+        if (play.textContent === "Stop") { play.textContent = "Play"; return; }
+        previewPlayer = new Audio(audioUrl(m));
+        previewPlayer.onended = function () { play.textContent = "Play"; };
+        previewPlayer.play().then(function () { play.textContent = "Stop"; }).catch(function () { onote("That message would not play.", "err"); });
+      });
+      var del = document.createElement("button"); del.className = "mini danger"; del.type = "button"; del.textContent = "Delete";
+      var armed = false;
+      del.addEventListener("click", async function () {
+        if (!armed) { armed = true; del.textContent = "Sure?"; setTimeout(function () { armed = false; del.textContent = "Delete"; }, 3000); return; }
+        try {
+          var r = await api("/takes/" + num, { method: "DELETE" });
+          if (!r.ok) throw new Error("failed");
+          await pollTakes();
+        } catch (err) { onote("Could not delete that one.", "err"); }
+      });
+      li.appendChild(who); li.appendChild(play); li.appendChild(del); ul.appendChild(li);
+    });
+  }
+
+  /* ================= Letters ================= */
+  var thread = $("#thread"), initialLetters = true, sending = false, lastLetterId = 0, letterIds = new Set(), lastTakesSig = "";
+  function fmtDate(ts) { return new Date(ts).toLocaleDateString(undefined, { day: "numeric", month: "short" }); }
+  function fmtLong(ts) { var d = new Date(ts); return d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "long" }) + " · " + d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }); }
+  function letterEl(id, data) {
+    var mine = data.from === myId;
+    var a = document.createElement("article"); a.className = "letter " + (mine ? "mine" : "theirs"); a.dataset.id = id; a.dataset.from = data.from || "";
+    var pm = document.createElement("div"); pm.className = "postmark"; pm.setAttribute("aria-hidden", "true");
+    pm.textContent = fmtDate(data.ts || Date.now());
+    var when = document.createElement("p"); when.className = "when"; when.textContent = fmtLong(data.ts || Date.now());
+    var body = document.createElement("p"); body.className = "body"; body.textContent = String(data.text || "");
+    var sig = document.createElement("p"); sig.className = "sig"; sig.textContent = "— " + nameOf(data.from);
+    a.appendChild(pm); a.appendChild(when); a.appendChild(body); a.appendChild(sig);
+    return a;
+  }
+  function nearEnd() { return window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 260; }
+  async function pollLetters() {
+    var r = await api("/letters" + (lastLetterId ? "?after=" + lastLetterId : ""), { cache: "no-store" });
+    if (!r.ok) return;
+    var d = await readJson(r), list = d.letters || [];
+    if (!list.length) {
+      if (initialLetters) { $("#emptyThread").hidden = false; $("#emptyThread").textContent = "No letters yet. Write the first one below."; initialLetters = false; }
+      return;
+    }
+    var stick = nearEnd() || initialLetters, fromOther = false;
+    list.forEach(function (l) {
+      if (letterIds.has(l.id)) return;
+      letterIds.add(l.id); lastLetterId = Math.max(lastLetterId, l.id);
+      thread.appendChild(letterEl(l.id, { from: l.uid, text: l.body, ts: l.ts }));
+      if (l.uid !== myId) fromOther = true;
+    });
+    $("#emptyThread").hidden = true;
+    if (!initialLetters && fromOther) {
+      if (currentView !== "letters") { unseen = true; $("#newdot").hidden = false; }
+      ensureAudio(); chime();
+    }
+    if (currentView === "letters" && stick) setTimeout(scrollEnd, 30);
+    initialLetters = false;
+  }
+  async function pollTakes() {
+    var r = await api("/takes", { cache: "no-store" });
+    if (!r.ok) return;
+    var d = await readJson(r), arr = d.takes || [], sig = JSON.stringify(arr);
+    if (sig === lastTakesSig) return;
+    lastTakesSig = sig; takesBy.clear();
+    arr.forEach(function (t) {
+      var m = takesBy.get(t.uid); if (!m) { m = new Map(); takesBy.set(t.uid, m); }
+      m.set(t.num, { number: t.num, label: t.label, listed: !!t.listed, assetId: String(t.ts), ts: t.ts });
+    });
+    rebuildCalls();
+  }
+  function poll(force) {
+    if (!started || (document.hidden && !force)) return;
+    pollLetters().catch(function () {});
+    pollTakes().catch(function () {});
+  }
+  function start() {
+    stop(); started = true;
+    thread.querySelectorAll(".letter").forEach(function (n) { n.remove(); });
+    letterIds.clear(); lastLetterId = 0; initialLetters = true; lastTakesSig = ""; takesBy.clear(); rebuildCalls();
+    $("#emptyThread").hidden = false; $("#emptyThread").textContent = "Opening the mailbag…";
+    poll(true);
+    pollTimer = setInterval(poll, 5000);
+  }
+  function stop() { started = false; clearInterval(pollTimer); pollTimer = null; }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) poll(); });
+
+  function draftGet() { try { return localStorage.getItem("partyline-draft") || ""; } catch (e) { return ""; } }
+  function draftSet(v) { try { localStorage.setItem("partyline-draft", v); } catch (e) {} }
+  var ta = $("#letterText");
+  ta.value = draftGet();
+  ta.addEventListener("input", function () { draftSet(ta.value); });
+  ta.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); $("#padForm").requestSubmit(); } });
+  function pnote(msg, err) { var n = $("#padNote"); n.textContent = msg; n.className = "note" + (err ? " err" : ""); }
+  $("#padForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var text = ta.value.trim();
+    if (!text || sending || !myId) return;
+    sending = true; $("#sendBtn").disabled = true; pnote("Sealing…");
+    try {
+      var r = await api("/letters", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: text }) });
+      if (!r.ok) throw new Error("send failed");
+      ta.value = ""; draftSet(""); pnote("Sent. Ctrl or Cmd + Enter also sends.");
+      await pollLetters();
+      if (currentView === "letters") setTimeout(scrollEnd, 30);
+    } catch (err) {
+      pnote("That letter did not go out. Your words are still here; try again.", true);
+    } finally { sending = false; $("#sendBtn").disabled = false; }
+  });
+
+  /* ================= Start ================= */
+  showView(location.hash.slice(1));
+  (async function init() {
+    try {
+      var r = await api("/me", { quiet: true, cache: "no-store" });
+      $("#loginStatus").hidden = true;
+      if (r.ok) { setMe(await readJson(r)); applyGate(true); start(); }
+      else applyGate(false);
+    } catch (e) {
+      $("#loginStatus").hidden = false;
+      $("#loginStatus").textContent = "Could not reach the line. Reload to try again.";
+    }
+  })();
+})();
+</script>
+</body>
+</html>
